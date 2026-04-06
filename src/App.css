@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-deep: #020617;
+  --bg-sidebar: #0f172a;
+  --bg-card: #1e293b;
+  --accent: #38bdf8;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  
+  /* Severity Colors (Refined) */
+  --major: #ef4444;
+  --major-glow: rgba(239, 68, 68, 0.2);
+  --moderate: #fbbf24;
+  --minor: #10b981;
+  --minor-glow: rgba(16, 185, 129, 0.1);
+}
+
+body {
+  margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-deep); color: var(--text-main);
+  font-size: 0.95rem; /* Standardized text size */
+}
+
+/* Landing Page (Condensed & Attractive) */
+.hero-section {
+  height: 85vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+}
+
+.hero-description {
+  color: var(--text-muted); max-width: 580px;
+  line-height: 1.8; margin: 0 auto 50px; font-size: 1.05rem;
+}
+
+/* Dashboard Structure */
+.dashboard-layout { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 320px; background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 40px 25px; display: flex; flex-direction: column;
+}
+
+.main-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 40px;
+}
+
+/* Re-engineered Logout Button (Top Right) */
+.logout-btn-top {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-muted); padding: 8px 18px; border-radius: 8px;
+  cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  transition: 0.3s;
+}
+.logout-btn-top:hover { border-color: #ef4444; color: #ef4444; }
+
+/* Interactive Results System */
+.result-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+.result-card {
+  background: var(--bg-card); border-radius: 20px; padding: 25px;
+  border: 1px solid var(--border); transition: 0.3s ease;
+  width: 100%; box-sizing: border-box; /* Fixed length box */
+}
+
+/* Dynamic Glow Feature */
+.result-card.major { border-color: var(--major); box-shadow: 0 0 20px var(--major-glow); }
+.result-card.moderate { border-color: var(--moderate); }
+.result-card.minor { border-color: var(--minor); box-shadow: 0 0 15px var(--minor-glow); }
+
+.severity-pill {
+  font-size: 0.7rem; font-weight: 900; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 50px; color: #000;
+}
