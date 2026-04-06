@@ -1,7 +1,20 @@
+import os
+import gdown
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import pickle
 import pandas as pd
+
+# -------------------------
+# Download model if not present
+# -------------------------
+if not os.path.exists("model.pkl"):
+    print("Downloading model...")
+    gdown.download(
+        "https://drive.google.com/uc?id=19vzv6EGKHvJWZ9gISTdorbNdfMhhYGaS",
+        "model.pkl",
+        quiet=False
+    )
 
 app = Flask(__name__)
 CORS(app)
